@@ -1,0 +1,7 @@
+# Codex CLI: add these lines to ~/.codex/config.toml (create it if needed).
+# First add this line at the end of ~/.zshrc on a Mac, or ~/.bashrc on Linux:
+#   export MEDCP_API_KEY="<your key>"
+# then open a new terminal and start Codex.
+[mcp_servers.medcp]
+url = "https://api.medcp.app/mcp"
+bearer_token_env_var = "MEDCP_API_KEY"

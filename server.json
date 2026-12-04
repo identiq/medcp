@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.medcp/medcp",
+  "title": "MedCP",
+  "description": "MedCP, the free MCP server for PubMed by IDENTIQ: 33.8 million articles, 8.1 million full texts",
+  "version": "1.0.0",
+  "websiteUrl": "https://medcp.app/developers?utm_source=mcp-registry&utm_medium=listing&utm_campaign=launch-2026-12",
+  "icons": [
+    {
+      "src": "https://medcp.app/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://medcp.app/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.medcp.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your free MedCP key, sent as Bearer <key>. Keys start with medcp_. Get one at https://medcp.app/developers#signup",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Your MedCP key (it starts with medcp_), free at https://medcp.app/developers#signup",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "medcp_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

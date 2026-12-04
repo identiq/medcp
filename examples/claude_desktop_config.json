@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "medcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.medcp.app/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer <your key>"
+      }
+    }
+  }
+}
