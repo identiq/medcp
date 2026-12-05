@@ -6,7 +6,7 @@ MedCP is a free MCP server and REST API, published by IDENTIQ (France), that giv
 
 MedCP is not run or endorsed by the U.S. National Library of Medicine (NLM), PubMed, ClinicalTrials.gov, the FDA, the EMA or any other source of its data.
 
-MedCP is a hosted service: you connect to it over a URL with a free key. This repository holds its documentation and ready-to-paste examples. It does not hold the server's code: the MedCP server is not open source.
+MedCP is a hosted service: you connect to it over a URL, with a free key or, over MCP, without one within a small free allowance. This repository holds its documentation and ready-to-paste examples. It does not hold the server's code: the MedCP server is not open source.
 
 - Website: [medcp.app](https://medcp.app/?utm_source=github-repo&utm_medium=listing&utm_campaign=launch-2026-12)
 - Developers: [medcp.app/developers](https://medcp.app/developers?utm_source=github-repo&utm_medium=listing&utm_campaign=launch-2026-12)
@@ -17,9 +17,10 @@ MedCP is a hosted service: you connect to it over a URL with a free key. This re
 
 - MCP endpoint: `https://api.medcp.app/mcp` (streamable HTTP, stateless, JSON responses)
 - REST API: `https://api.medcp.app/v1` (JSON over HTTPS; call it from a server or a script, not from a web page on another site)
-- Authentication, for both: the header `Authorization: Bearer <key>`; keys start with `medcp_` (keys created before 2 December 2026 have another prefix and keep working: send them unchanged)
+- With a key, for both: the header `Authorization: Bearer <key>`; keys start with `medcp_` (keys created before 2 December 2026 have another prefix and keep working: send them unchanged)
+- Without a key: the MCP endpoint (not the REST API) also answers, within a small free daily allowance per network (an IP address, or an IPv6 /64), shared by everyone on it, within a cap for all networks together, and one shared by every claude.ai user and Anthropic's other hosted clients; searches are reranked within a small budget, and full texts come only from the PMC Article Datasets. Once it is used up, each tool result says so, with a link to a free key, until 00:00 UTC. Each call without a key is kept 12 months, its query included (privacy: https://medcp.app/privacy): no patient's name or anything that identifies a person in a query.
 - Free key: https://medcp.app/developers#signup. Enter an email address, open the link it receives (valid 30 minutes, usable once), create the key, which is shown once. One key per email address.
-- Clients: claude.ai and the Claude desktop app (a custom connector with the MCP endpoint and a request header `Authorization` whose value is `Bearer <key>`; mcp-remote for the desktop app where a connector cannot be added), Claude Code, Codex CLI, the Claude API (MCP connector), the OpenAI API (remote MCP tool), and other clients with a streamable-HTTP server entry. Not yet: ChatGPT connectors, which need OAuth.
+- Clients: claude.ai and the Claude desktop app (a custom connector with the MCP endpoint and a request header `Authorization` whose value is `Bearer <key>`, or No sign-in for the free allowance; mcp-remote for the desktop app where a connector cannot be added), Claude Code, Codex CLI, the Claude API (MCP connector), the OpenAI API (remote MCP tool), and other clients with a streamable-HTTP server entry. ChatGPT cannot send a key: on the plans that allow custom MCP servers it should work without one, within the free allowance of the network ChatGPT calls from, shared with ChatGPT's other users behind it; not tested.
 
 ## What is in it
 
@@ -47,13 +48,13 @@ The programming interfaces of PubMed (E-utilities) and Europe PMC search by keyw
 
 ## Quick start
 
-Get a free key first: [medcp.app/developers#signup](https://medcp.app/developers?utm_source=github-repo&utm_medium=listing&utm_campaign=launch-2026-12#signup). In the examples below, replace `<your key>` with it. The same steps, with your key already filled in, are on the page the sign-up link opens.
+Without a key, leave the header out and the MCP server still answers, within a small free allowance a day. A free key gives 10,000 calls a day: [medcp.app/developers#signup](https://medcp.app/developers?utm_source=github-repo&utm_medium=listing&utm_campaign=launch-2026-12#signup). In the examples below, replace `<your key>` with it. The same steps, with your key already filled in, are on the page the sign-up link opens.
 
 ### claude.ai and the Claude desktop app
 
-1. **Open your connectors.** On claude.ai: Customize, then Connectors ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). Click Add, then Add custom connector.
+1. **Open your connectors.** On claude.ai: Customize, then Connectors ([claude.ai/customize/connectors](https://claude.ai/customize/connectors)). If MedCP is already there (added without a key, or with an old key), remove it first (its menu, Remove): a connector cannot be edited. Click Add, then Add custom connector.
 2. **Enter the name and the address.** Name: `MedCP`. Remote MCP server URL: `https://api.medcp.app/mcp`. Click Continue.
-3. **Add your key as a request header.** Under Request headers, choose `Authorization` as the header name, enter `Bearer <your key>` as the value (Bearer, a space, then your key) and mark it Required. If the dialog shows a Sign-in method menu instead, choose API key, paste only your key, and send it as `Authorization: Bearer`.
+3. **Add your key as a request header.** Claude may select No sign-in and mark it Detected. Without a key you get only the small free allowance shared by all claude.ai users; your key gives you 10,000 calls a day. If the Sign-in method menu offers API key, choose it, paste only your key (without Bearer), and set Send as to Authorization: Bearer. Otherwise, under Request headers, enter `Authorization` as the header name, enter `Bearer <your key>` as the value (Bearer, a space, then your key) and mark it Required.
 4. **Click Add**, then Connect if it shows. The key cannot be edited later: to change it, remove the connector and add it again.
 5. **Turn it on in a chat.** Click the + button in the message box, then Connectors, and turn MedCP on. The Claude desktop app uses the same connectors.
 
@@ -180,7 +181,7 @@ Files: [examples/claude_api.py](examples/claude_api.py), [examples/openai_api.py
 
 ### Other clients
 
-Cursor and VS Code take the same address and header. ChatGPT needs a sign-in (OAuth) that MedCP does not offer yet.
+Cursor and VS Code take the same address and header, or the address alone within the free allowance. ChatGPT cannot send a key: on the plans that allow custom MCP servers (Business, Enterprise and Edu, and Pro for read-only tools such as MedCP's), it should work without one, within the free allowance of the network ChatGPT calls from, shared with ChatGPT's other users behind it, but we have not tested it.
 
 ## Tools
 
@@ -202,7 +203,7 @@ Every result gives the date of its data and the attribution of its source. Trial
 
 ## REST API
 
-The same data and the same key. `X-Quota-Limit` and `X-Quota-Remaining` give your count for the day.
+The same data and the same key; the REST API always needs one. `X-Quota-Limit` and `X-Quota-Remaining` give your count for the day.
 
 ```sh
 curl -sG https://api.medcp.app/v1/search \
@@ -246,11 +247,9 @@ Call the API from your server or scripts: browsers block calls from other sites'
 ## Limits
 
 - Per key: 10,000 requests a day and 60 a minute, 100 reranked searches a day, 1,000 pages of full text or figures a day (over MCP a page holds up to 20,000 characters by default; REST pages are longer unless max_chars says otherwise). Counters reset at 00:00 UTC.
-- A REST request or an MCP tool call counts as one request; initialize, tools/list and ping do not count. Over a limit: HTTP 429 with Retry-After.
-- Free of charge. Before any paid plan, key holders get at least 30 days' notice by email.
+- A REST request or an MCP tool call counts as one request; initialize, tools/list and ping do not count. With a key, over a limit: HTTP 429 with Retry-After; without a key, a tool error with a link to a free key.
+- Free of charge. Before any paid plan, key holders get at least 30 days' notice by email; without a key, the notice is published on https://medcp.app/.
 - Allowed: agents, applications and research built on MedCP. Not allowed: bulk downloads or mirrors of the data, reselling access, personal data about identifiable people in queries. Terms: https://medcp.app/terms
-
-Not yet: ChatGPT connectors, which need OAuth.
 
 Building something that needs more? Write to contact@medcp.app.
 
