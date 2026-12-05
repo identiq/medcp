@@ -36,7 +36,7 @@ Article count of 31 October 2026. Updated every day.
 
 - Articles: every MEDLINE citation, with title, abstract, authors, journal, dates, MeSH headings and publication types; citation counts and retraction flags for most. Retracted articles are left out of searches unless asked for.
 - Full texts: 4.7 million from NLM's PMC Article Datasets, with their figures, and 3.3 million more extracted by machine from open-access copies; each with its licence, which governs reuse.
-- Clinical trials: the registry records of more than 600,000 studies, linked to the articles that report them.
+- Clinical trials: the registry records of more than 600,000 studies, searchable by condition, treatment, status, phase, country and more, and linked to the articles that report them.
 - Medicines: more than 262,000 US labels and the product information of more than 2,300 medicines authorized in the EU.
 - Clinical guidelines: more than 19,000 documents that are not in PubMed, with their full text.
 - Every result gives the date of its data. Cite articles by PMID with their PubMed address, `https://pubmed.ncbi.nlm.nih.gov/{pmid}/`.
@@ -196,6 +196,7 @@ Each tool call counts as one request; initialize, tools/list and ping do not cou
 | `read_drug_label` | Reads a US label or an EU product information, section by section. |
 | `search_guidelines` | Searches clinical guidelines, health technology assessments and opinions on medicines and devices by passage, with the page and the PDF link. Mostly in French; ask in French or English. |
 | `get_guideline` | Reads one guideline publication: its documents and their text, a page at a time. |
+| `search_trials` | Searches the clinical studies of ClinicalTrials.gov by condition, treatment, status, phase, sponsor, country, age and dates, each with the MEDLINE articles that give its number; or reads up to 10 study records by NCT number (design, eligibility basics, primary outcomes, summary). |
 
 Every result gives the date of its data and the attribution of its source. Trials, citation counts and retraction flags come with the articles; retracted articles are left out unless asked for.
 
@@ -223,6 +224,8 @@ The REST search defaults to keywords only, 20 results and no abstracts; this req
 | `GET /v1/drugs/label` | A US label or an EU product information, by section. |
 | `GET /v1/guidelines/search`, `POST /v1/guidelines/search` | The search of search_guidelines, with the same parameters; 10 publications and 3 passages each by default. |
 | `GET /v1/guidelines/{id}` | One guideline publication, its documents and their text, a page at a time. |
+| `GET /v1/trials/search`, `POST /v1/trials/search` | The search of search_trials, with its parameters and age_group; 20 studies by default, up to 100. |
+| `GET /v1/trials/{nct}` | One study’s full record, with its MEDLINE articles. |
 | `GET /health` | Without a key: whether the service is up, and the date of its data. |
 
 Errors are JSON too. A 429 says when to try again in `Retry-After`.

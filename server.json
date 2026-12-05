@@ -3,7 +3,7 @@
   "name": "app.medcp/medcp",
   "title": "MedCP",
   "description": "MedCP, the free MCP server for PubMed by IDENTIQ: 33.8 million articles, 8.1 million full texts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://medcp.app/developers?utm_source=mcp-registry&utm_medium=listing&utm_campaign=launch-2026-12",
   "icons": [
     {
